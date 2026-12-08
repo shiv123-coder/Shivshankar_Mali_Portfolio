@@ -1,26 +1,32 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // Enforce aggressive caching where possible
   reactStrictMode: true,
-  
-  // Experimental flags to heavily optimize the bundle
+  poweredByHeader: false,
+
   experimental: {
-    optimizePackageImports: ["lucide-react", "framer-motion", "sonner", "cmdk"],
+    optimizePackageImports: ['lucide-react', 'react-icons', 'sonner', 'cmdk'],
   },
 
-  // Image optimization rules
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ['image/avif', 'image/webp'],
+    qualities: [75, 85],
     remotePatterns: [
       {
-        protocol: "https",
-        hostname: "avatars.githubusercontent.com",
+        protocol: 'https',
+        hostname: 'github.com',
+        pathname: '/**',
       },
       {
-        protocol: "https",
-        hostname: "github-readme-activity-graph.vercel.app",
-      }
+        protocol: 'https',
+        hostname: 'avatars.githubusercontent.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'github-readme-activity-graph.vercel.app',
+        pathname: '/**',
+      },
     ],
   },
 };

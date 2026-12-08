@@ -1,19 +1,27 @@
-import dynamic from "next/dynamic";
-import Hero from "@/components/sections/Hero";
+import { Suspense } from 'react';
+import Hero from '@/components/sections/Hero';
+import About from '@/components/sections/About';
+import Education from '@/components/sections/Education';
+import Skills from '@/components/sections/Skills';
+import Projects from '@/components/sections/Projects';
+import Experience from '@/components/sections/Experience';
+import VisualShowcase from '@/components/sections/VisualShowcase';
+import CertificationsShowcase from '@/components/sections/CertificationsShowcase';
+import GithubDashboard from '@/components/sections/GithubDashboard';
+import Contact from '@/components/sections/Contact';
 
-// Strategically Lazy Loading below-the-fold components to maximize Lighthouse performance
-const About = dynamic(() => import("@/components/sections/About"), { ssr: true });
-const Education = dynamic(() => import("@/components/sections/Education"), { ssr: true });
-const Skills = dynamic(() => import("@/components/sections/Skills"), { ssr: true });
-const Projects = dynamic(() => import("@/components/sections/Projects"), { ssr: true });
-const Experience = dynamic(() => import("@/components/sections/Experience"), { ssr: true });
-const VisualShowcase = dynamic(() => import("@/components/sections/VisualShowcase"), { ssr: true });
-const CertificationsShowcase = dynamic(() => import("@/components/sections/CertificationsShowcase"), { ssr: true });
-const GithubDashboard = dynamic(() => import("@/components/sections/GithubDashboard"), { 
-  ssr: true,
-  loading: () => <div className="py-24 flex justify-center"><div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" /></div>
-});
-const Contact = dynamic(() => import("@/components/sections/Contact"), { ssr: true });
+function ActivityFallback() {
+  return (
+    <section
+      id="activity"
+      className="py-20 md:py-28 bg-background text-foreground border-t border-border"
+    >
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="h-64 rounded-2xl border border-border bg-surface" />
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
@@ -26,7 +34,9 @@ export default function Home() {
       <Experience />
       <VisualShowcase />
       <CertificationsShowcase />
-      <GithubDashboard />
+      <Suspense fallback={<ActivityFallback />}>
+        <GithubDashboard />
+      </Suspense>
       <Contact />
     </main>
   );

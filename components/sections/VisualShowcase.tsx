@@ -1,19 +1,9 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Sparkles, 
-  ZoomIn, 
-  X, 
-  ChevronLeft, 
-  ChevronRight, 
-  Trophy, 
-  Calendar, 
-  MapPin, 
-  Award,
-  ExternalLink
-} from "lucide-react";
+import { useState, useEffect } from 'react';
+import Image from 'next/image';
+import { ZoomIn, X, ChevronLeft, ChevronRight, Calendar, MapPin, ExternalLink } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 export interface MilestoneItem {
   id: string;
@@ -29,430 +19,350 @@ export interface MilestoneItem {
 
 export const milestoneItems: MilestoneItem[] = [
   {
-    id: "cash-prize",
-    milestoneNum: "MILESTONE 01",
-    title: "BSIOTR 2nd Topper & ₹15,000 Cash Prize",
-    subtitle: "Institutional Academic Merit Award",
-    description: "Awarded ₹15,000 cash prize and prestigious 2nd College Topper trophy on stage at JSPM's BSIOTR Annual Gathering for stellar academic excellence across Computer Engineering.",
-    image: "/milestones/bsiotr-2nd-topper-cash-prize.jpg",
-    category: "ACADEMIC EXCELLENCE",
-    date: "Annual Gathering",
+    id: 'cash-prize',
+    milestoneNum: '01',
+    title: 'BSIOTR 2nd Topper & ₹15,000 Cash Prize',
+    subtitle: 'Institutional academic merit award',
+    description:
+      "Awarded a ₹15,000 cash prize and 2nd College Topper trophy on stage at the JSPM's BSIOTR Annual Gathering for Computer Engineering academic standing.",
+    image: '/milestones/bsiotr-2nd-topper-cash-prize.jpg',
+    category: 'Academic merit',
+    date: 'Annual Gathering',
     location: "JSPM's BSIOTR, Pune",
   },
   {
-    id: "stage-ceremony",
-    milestoneNum: "MILESTONE 02",
-    title: "Stage Felicitation — College 2nd Topper",
-    subtitle: "Honored by Dignitaries & Academic Leadership",
-    description: "Felicitation ceremony on stage by institute directors and department heads, recognizing consistent 9.53 CGPA and exemplary performance in technical academics.",
-    image: "/milestones/academic-topper-stage-ceremony.jpg",
-    category: "FELICITATION CEREMONY",
-    date: "Academic Year Honors",
-    location: "Main Auditorium, Pune",
+    id: 'stage-ceremony',
+    milestoneNum: '02',
+    title: 'Stage Felicitation — College 2nd Topper',
+    subtitle: 'Presented by academic leadership',
+    description:
+      'On-stage felicitation by institute directors and department faculty recognizing a sustained 9.53 CGPA across technical coursework.',
+    image: '/milestones/academic-topper-stage-ceremony.jpg',
+    category: 'Felicitation',
+    date: 'Academic Honors',
+    location: 'Main Auditorium, Pune',
   },
   {
-    id: "tenzorx-hackathon",
-    milestoneNum: "MILESTONE 03",
-    title: "TenZorX AI Hackathon — Team CodeStorm",
-    subtitle: "National AI Underwriting Showcase",
-    description: "Team CodeStorm presenting LoanIQ — an AI-powered automated loan origination pipeline with PAN card OCR, biometric face-liveness validation, and explainable risk intelligence.",
-    image: "/milestones/tenzorx-hackathon-team.jpg",
-    category: "AI HACKATHON",
-    date: "2026",
-    location: "National Hackathon Stage",
+    id: 'tenzorx-hackathon',
+    milestoneNum: '03',
+    title: 'TenZorX AI Hackathon — Team CodeStorm',
+    subtitle: 'National AI underwriting showcase',
+    description:
+      'Team CodeStorm presenting LoanIQ, an automated loan origination pipeline with PAN OCR, biometric liveness checks, and explainable risk scoring.',
+    image: '/milestones/tenzorx-hackathon-team.jpg',
+    category: 'Hackathon',
+    date: '2026',
+    location: 'National Hackathon Stage',
   },
   {
-    id: "fe-trophy",
-    milestoneNum: "MILESTONE 04",
-    title: "2nd Topper Gold Trophy — BSIOTR",
-    subtitle: "Inaugural Academic Distinction",
-    description: "Close-up of the official BSIOTR Academic 2nd Topper Trophy awarded for securing top-tier institute standing in engineering fundamentals.",
-    image: "/milestones/fe-2nd-topper-trophy.jpg",
-    category: "TROPHY & MEDAL",
-    date: "B.E. Computer Engineering",
+    id: 'fe-trophy',
+    milestoneNum: '04',
+    title: '2nd Topper Gold Trophy — BSIOTR',
+    subtitle: 'First-year academic distinction',
+    description:
+      'Official BSIOTR Academic 2nd Topper Trophy awarded for overall engineering cohort standing.',
+    image: '/milestones/fe-2nd-topper-trophy.jpg',
+    category: 'Trophy',
+    date: 'B.E. Computer Engineering',
     location: "JSPM's BSIOTR, Pune",
   },
   {
-    id: "hsc-topper-merit",
-    milestoneNum: "MILESTONE 05",
-    title: "HSC Class XII 2nd College Topper",
-    subtitle: "Jogeshwari Mata Jr. College Merit",
-    description: "Awarded 2nd College Topper in Higher Secondary Science Board Examination alongside achieving a 92.90 percentile in MHT-CET competitive entrance.",
-    image: "/milestones/hsc-2nd-topper-merit.jpg",
-    category: "STATE BOARD MERIT",
-    date: "Class XII Science",
-    location: "Maharashtra, India",
+    id: 'hsc-topper-merit',
+    milestoneNum: '05',
+    title: 'HSC Class XII 2nd College Topper',
+    subtitle: 'Jogeshwari Mata Jr. College merit',
+    description:
+      'Recognized as 2nd College Topper in Higher Secondary Science alongside a 92.90 percentile score in MHT-CET.',
+    image: '/milestones/hsc-2nd-topper-merit.jpg',
+    category: 'State board',
+    date: 'Class XII Science',
+    location: 'Maharashtra, India',
   },
   {
-    id: "hsc-prize",
-    milestoneNum: "MILESTONE 06",
-    title: "Class XII Academic Merit Prize",
-    subtitle: "Pre-Engineering Academic Recognition",
-    description: "Felicitation prize awarded for outstanding performance in Advanced Mathematics, Physics, and Chemistry, laying the analytical foundation for engineering.",
-    image: "/milestones/hsc-topper-prize.jpg",
-    category: "ACADEMIC AWARD",
-    date: "Class XII Felicitation",
-    location: "Jogeshwari Mata Jr. College",
+    id: 'hsc-prize',
+    milestoneNum: '06',
+    title: 'Class XII Academic Merit Prize',
+    subtitle: 'Pre-engineering recognition',
+    description: 'Merit award for scores across Mathematics, Physics, and Chemistry in Class XII.',
+    image: '/milestones/hsc-topper-prize.jpg',
+    category: 'Academic award',
+    date: 'Class XII',
+    location: 'Jogeshwari Mata Jr. College',
   },
   {
-    id: "fe-10-cgpa",
-    milestoneNum: "MILESTONE 07",
-    title: "Perfect 10 SGPA First Year Engineering",
-    subtitle: "Savitribai Phule Pune University (SPPU)",
-    description: "Official SPPU university marksheet displaying a rare Perfect 10 SGPA record across computational mathematics, programming in C, and basic electronics.",
-    image: "/milestones/fe-10-cgpa-marksheet.jpg",
-    category: "UNIVERSITY DISTINCTION",
-    date: "First Year Engineering",
-    location: "SPPU University Record",
+    id: 'fe-10-cgpa',
+    milestoneNum: '07',
+    title: 'Perfect 10 SGPA — First Year Engineering',
+    subtitle: 'Savitribai Phule Pune University (SPPU)',
+    description:
+      'Official SPPU university grade report showing a 10.00 SGPA across engineering mathematics and C programming.',
+    image: '/milestones/fe-10-cgpa-marksheet.jpg',
+    category: 'University record',
+    date: 'First Year',
+    location: 'SPPU Pune',
   },
   {
-    id: "rajya-sabha",
-    milestoneNum: "MILESTONE 08",
-    title: "Maharashtra Rajya Sabha Puraskar",
-    subtitle: "State-Level Prestigious Recognition",
-    description: "Awarded the esteemed Maharashtra Rajya Sabha Puraskar for outstanding academic and extracurricular merit at the state level.",
-    image: "/milestones/maharashtra-rajya-sabha-award.jpg",
-    category: "STATE PURASKAR",
-    date: "State Honor",
-    location: "Maharashtra, India",
+    id: 'rajya-sabha',
+    milestoneNum: '08',
+    title: 'Maharashtra Rajya Sabha Puraskar',
+    subtitle: 'State-level recognition',
+    description:
+      'Awarded the Maharashtra Rajya Sabha Puraskar for state-level academic and co-curricular merit.',
+    image: '/milestones/maharashtra-rajya-sabha-award.jpg',
+    category: 'State honor',
+    date: 'State Award',
+    location: 'Maharashtra, India',
   },
 ];
 
 export default function VisualShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [selectedMilestone, setSelectedMilestone] = useState<MilestoneItem | null>(null);
   const total = milestoneItems.length;
+  const active = milestoneItems[activeIndex];
 
-  // Continuous circular auto-rotation
-  useEffect(() => {
-    if (isPaused || selectedMilestone) return;
-
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % total);
-    }, 4000);
-
-    return () => clearInterval(timer);
-  }, [isPaused, selectedMilestone, total]);
-
-  // Handle keyboard navigation for modal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedMilestone(null);
-      if (!selectedMilestone) {
-        if (e.key === "ArrowLeft") prevSlide();
-        if (e.key === "ArrowRight") nextSlide();
+      if (e.key === 'Escape') {
+        setSelectedMilestone(null);
+      } else if (!selectedMilestone) {
+        if (e.key === 'ArrowLeft') {
+          setActiveIndex((prev) => (prev - 1 + total) % total);
+        } else if (e.key === 'ArrowRight') {
+          setActiveIndex((prev) => (prev + 1) % total);
+        }
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedMilestone]);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedMilestone, total]);
 
-  const nextSlide = () => {
-    setActiveIndex((prev) => (prev + 1) % total);
-  };
-
-  const prevSlide = () => {
-    setActiveIndex((prev) => (prev - 1 + total) % total);
-  };
-
-  // Helper to get card style for circular 3D carousel effect
-  const getCardStyle = (index: number) => {
-    const diff = (index - activeIndex + total) % total;
-    // diff = 0 is center
-    // diff = 1 is immediate right
-    // diff = total - 1 (or -1) is immediate left
-    if (diff === 0) {
-      return {
-        zIndex: 30,
-        scale: 1.05,
-        x: "0%",
-        opacity: 1,
-        filter: "blur(0px)",
-        pointerEvents: "auto" as const,
-      };
-    } else if (diff === 1 || diff === - (total - 1)) {
-      return {
-        zIndex: 20,
-        scale: 0.88,
-        x: "85%",
-        opacity: 0.5,
-        filter: "blur(2px)",
-        pointerEvents: "auto" as const,
-      };
-    } else if (diff === total - 1 || diff === -1) {
-      return {
-        zIndex: 20,
-        scale: 0.88,
-        x: "-85%",
-        opacity: 0.5,
-        filter: "blur(2px)",
-        pointerEvents: "auto" as const,
-      };
-    } else {
-      return {
-        zIndex: 10,
-        scale: 0.75,
-        x: diff < total / 2 ? "140%" : "-140%",
-        opacity: 0,
-        filter: "blur(5px)",
-        pointerEvents: "none" as const,
-      };
-    }
-  };
+  const prevSlide = () => setActiveIndex((prev) => (prev - 1 + total) % total);
+  const nextSlide = () => setActiveIndex((prev) => (prev + 1) % total);
 
   return (
-    <section id="showcase" className="relative py-24 md:py-32 bg-[#040711] text-foreground border-t border-border/60 overflow-hidden">
-      <div id="achievements" className="absolute -top-24 pointer-events-none" />
-      {/* Background Cyber Ambient Atmosphere */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b14_1px,transparent_1px),linear-gradient(to_bottom,#1e293b14_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
-      <div className="absolute top-1/4 left-1/3 w-[550px] h-[550px] bg-cyan-500/5 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/3 w-[550px] h-[550px] bg-purple-500/5 rounded-full blur-[150px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
-        {/* Section Header Matching Screenshot 1 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-16"
-        >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase bg-cyan-500/10 border border-cyan-500/30 mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>VISUAL SHOWCASE</span>
+    <section
+      id="showcase"
+      className="relative py-20 md:py-28 bg-background text-foreground border-t border-border"
+    >
+      <div id="achievements" className="absolute -top-20 pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="text-sm font-medium text-primary-ink mb-2">Milestones</p>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">
+              Awards and stage highlights
+            </h2>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Academic honors, hackathon presentations, and university records.
+            </p>
           </div>
 
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-3">
-            Achievements &amp; Milestone Highlights
-          </h2>
-          <p className="text-sm sm:text-base text-gray-400 font-mono">
-            (Click any certificate or photo to expand in high-definition)
-          </p>
-        </motion.div>
-
-        {/* 3D Continuous Circular Moving Carousel Container */}
-        <div 
-          className="relative h-[530px] sm:h-[560px] flex items-center justify-center max-w-4xl mx-auto"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          {/* Navigation Arrows */}
-          <button
-            onClick={prevSlide}
-            aria-label="Previous Milestone"
-            className="absolute left-2 sm:-left-12 z-40 p-3 sm:p-3.5 rounded-full bg-[#0b1323]/90 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-400 text-white shadow-2xl transition-all duration-200 active:scale-90 cursor-pointer backdrop-blur-md"
-          >
-            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
-
-          <button
-            onClick={nextSlide}
-            aria-label="Next Milestone"
-            className="absolute right-2 sm:-right-12 z-40 p-3 sm:p-3.5 rounded-full bg-[#0b1323]/90 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-400 text-white shadow-2xl transition-all duration-200 active:scale-90 cursor-pointer backdrop-blur-md"
-          >
-            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
-
-          {/* Cards Track */}
-          <div className="relative w-full h-full flex items-center justify-center">
-            {milestoneItems.map((item, index) => {
-              const style = getCardStyle(index);
-              const isCenter = index === activeIndex;
-
-              return (
-                <motion.div
-                  key={item.id}
-                  animate={{
-                    x: style.x,
-                    scale: style.scale,
-                    opacity: style.opacity,
-                    filter: style.filter,
-                  }}
-                  transition={{
-                    duration: 0.6,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  style={{
-                    zIndex: style.zIndex,
-                    position: "absolute",
-                    pointerEvents: style.pointerEvents,
-                  }}
-                  className={`w-[320px] sm:w-[420px] md:w-[480px] rounded-3xl border ${
-                    isCenter 
-                      ? "border-cyan-400/60 bg-[#090f1d]/95 shadow-[0_0_40px_rgba(6,182,212,0.25)]" 
-                      : "border-white/10 bg-[#090f1d]/80 shadow-xl"
-                  } backdrop-blur-xl overflow-hidden cursor-pointer transition-colors duration-300`}
-                  onClick={() => {
-                    if (isCenter) {
-                      setSelectedMilestone(item);
-                    } else {
-                      setActiveIndex(index);
-                    }
-                  }}
-                >
-                  {/* Card Header Bar Matching Screenshot 1 */}
-                  <div className="px-5 py-3.5 bg-black/40 border-b border-white/10 flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                      {item.milestoneNum}
-                    </span>
-                    <span className="flex items-center gap-1.5 text-xs font-mono font-medium text-gray-400 group-hover:text-cyan-300 transition-colors">
-                      <ZoomIn className="w-3.5 h-3.5 text-cyan-400" />
-                      <span>Click to View</span>
-                    </span>
-                  </div>
-
-                  {/* Image Container with 4:3 Aspect Ratio */}
-                  <div className="relative w-full h-[260px] sm:h-[300px] overflow-hidden bg-black/60 group">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#090f1d] via-transparent to-transparent opacity-80" />
-                    
-                    {/* Hover Click-to-Zoom Indicator */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/40 backdrop-blur-[2px] transition-opacity duration-200">
-                      <span className="flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500 text-black font-bold text-xs shadow-2xl">
-                        <ZoomIn className="w-4 h-4" />
-                        <span>Expand Full Image</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Card Footer Details */}
-                  <div className="p-5 sm:p-6 bg-[#090f1d]">
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-400">
-                        {item.category}
-                      </span>
-                      <span className="text-gray-500">•</span>
-                      <span className="text-[11px] font-mono text-gray-400 flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
-                        {item.date}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg sm:text-xl font-bold text-white leading-snug line-clamp-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-gray-400 font-mono mt-1 line-clamp-1">
-                      {item.subtitle}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Circular Pagination Dots */}
-        <div className="flex items-center justify-center gap-2 mt-8">
-          {milestoneItems.map((_, dotIdx) => (
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-xs font-mono text-muted-foreground tabular-nums mr-2">
+              {active.milestoneNum} / 0{total}
+            </span>
             <button
-              key={dotIdx}
-              onClick={() => setActiveIndex(dotIdx)}
-              aria-label={`Go to milestone ${dotIdx + 1}`}
-              className={`transition-all duration-300 rounded-full cursor-pointer ${
-                dotIdx === activeIndex
-                  ? "w-8 h-2 bg-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.8)]"
-                  : "w-2 h-2 bg-white/20 hover:bg-white/50"
-              }`}
-            />
-          ))}
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous milestone"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface hover:bg-surface-raised text-foreground transition-colors duration-150 cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next milestone"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface hover:bg-surface-raised text-foreground transition-colors duration-150 cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+            </button>
+          </div>
         </div>
 
-      </div>
-
-      {/* FULL-IMAGE HIGH-DEFINITION EXPAND MODAL WITH BLURRY BACKDROP */}
-      <AnimatePresence>
-        {selectedMilestone && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 bg-black/85 backdrop-blur-2xl"
-            onClick={() => setSelectedMilestone(null)}
-          >
-            {/* Modal Dialog Card */}
-            <motion.div
-              initial={{ scale: 0.9, y: 20, opacity: 0 }}
-              animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.9, y: 20, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full max-h-[92vh] flex flex-col rounded-3xl border border-cyan-500/40 bg-[#070c17]/95 shadow-[0_0_80px_rgba(6,182,212,0.3)] overflow-hidden"
+        <div className="rounded-2xl border border-border bg-surface overflow-hidden mb-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <button
+              type="button"
+              onClick={() => setSelectedMilestone(active)}
+              className="group relative lg:col-span-7 aspect-[16/10] w-full bg-card overflow-hidden cursor-pointer text-left"
+              aria-label={`Expand ${active.title}`}
             >
-              {/* Modal Top Bar */}
-              <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between bg-black/40">
-                <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                    {selectedMilestone.milestoneNum}
+              <Image
+                src={active.image}
+                alt={active.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover object-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+              />
+              <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-background/90 border border-border text-xs font-medium text-foreground shadow-sm">
+                <ZoomIn className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Expand photo</span>
+              </span>
+            </button>
+
+            <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-medium text-primary-ink mb-3">
+                  <span>{active.category}</span>
+                  <span className="text-muted-foreground">·</span>
+                  <span className="font-mono text-muted-foreground tabular-nums">
+                    Milestone {active.milestoneNum}
                   </span>
-                  <div>
-                    <h4 className="text-base sm:text-lg font-bold text-white leading-tight">
-                      {selectedMilestone.title}
-                    </h4>
-                    <p className="text-xs text-gray-400 font-mono mt-0.5">
-                      {selectedMilestone.subtitle}
-                    </p>
-                  </div>
                 </div>
 
-                {/* Close Button */}
+                <h3 className="text-2xl font-semibold text-foreground tracking-tight mb-2">
+                  {active.title}
+                </h3>
+                <p className="text-sm text-muted-foreground mb-5">{active.subtitle}</p>
+
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {active.description}
+                </p>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-border flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <span>{active.date}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <span>{active.location}</span>
+                  </span>
+                </div>
+
                 <button
-                  onClick={() => setSelectedMilestone(null)}
-                  className="p-2.5 rounded-2xl bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-white/10 transition-colors cursor-pointer"
-                  title="Close (Esc)"
+                  type="button"
+                  onClick={() => setSelectedMilestone(active)}
+                  className="inline-flex h-9 items-center gap-1.5 px-4 rounded-full text-xs font-medium bg-card hover:bg-surface-raised border border-border text-foreground transition-colors duration-150 cursor-pointer"
                 >
-                  <X className="w-5 h-5" />
+                  <ZoomIn className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  <span>Full resolution</span>
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
 
-              {/* High-Definition Image Display */}
-              <div className="relative flex-1 overflow-auto p-4 sm:p-6 flex items-center justify-center bg-black/60 min-h-[300px]">
-                <img
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          {milestoneItems.map((item, idx) => {
+            const isSelected = idx === activeIndex;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className={cn(
+                  'group text-left rounded-xl overflow-hidden border transition-colors duration-150 cursor-pointer bg-surface',
+                  isSelected
+                    ? 'border-primary ring-2 ring-primary/20'
+                    : 'border-border hover:border-border-strong opacity-80 hover:opacity-100'
+                )}
+              >
+                <div className="relative aspect-[4/3] w-full bg-card">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 640px) 50vw, 150px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-2">
+                  <div className="text-[11px] font-mono text-muted-foreground tabular-nums">
+                    {item.milestoneNum}
+                  </div>
+                  <div className="text-xs font-medium text-foreground truncate">
+                    {item.category}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {selectedMilestone && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/50 dark:bg-black/80 backdrop-blur-sm"
+          onClick={() => setSelectedMilestone(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="milestone-modal-title"
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-4xl w-full max-h-[92vh] flex flex-col rounded-2xl border border-border bg-card shadow-2xl overflow-hidden"
+          >
+            <div className="p-4 sm:p-5 border-b border-border flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-medium text-primary-ink">
+                  {selectedMilestone.category} · Milestone {selectedMilestone.milestoneNum}
+                </p>
+                <h4
+                  id="milestone-modal-title"
+                  className="text-base sm:text-lg font-semibold text-foreground"
+                >
+                  {selectedMilestone.title}
+                </h4>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedMilestone(null)}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-surface border border-border text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer shrink-0"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+            </div>
+
+            <div className="relative flex-1 min-h-[320px] sm:min-h-[460px] bg-surface p-4 flex items-center justify-center">
+              <div className="relative w-full h-[55vh]">
+                <Image
                   src={selectedMilestone.image}
                   alt={selectedMilestone.title}
-                  className="max-h-[62vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl border border-white/10"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 896px"
+                  className="object-contain"
                 />
               </div>
+            </div>
 
-              {/* Modal Description Footer */}
-              <div className="p-5 sm:p-6 border-t border-white/10 bg-black/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 text-xs font-mono text-cyan-400 mb-1">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {selectedMilestone.date}
-                    </span>
-                    <span>•</span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5" />
-                      {selectedMilestone.location}
-                    </span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                    {selectedMilestone.description}
-                  </p>
+            <div className="p-5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex-1">
+                <div className="flex items-center gap-3 text-xs text-muted-foreground mb-1">
+                  <span className="inline-flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <span>{selectedMilestone.date}</span>
+                  </span>
+                  <span>·</span>
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <span>{selectedMilestone.location}</span>
+                  </span>
                 </div>
-
-                <a
-                  href={selectedMilestone.image}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs shadow-lg transition-all active:scale-95 shrink-0"
-                >
-                  <span>Open Full Resolution</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {selectedMilestone.description}
+                </p>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+              <a
+                href={selectedMilestone.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-2 px-4 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-xs transition-colors duration-150 shrink-0"
+              >
+                <span>Open original</span>
+                <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

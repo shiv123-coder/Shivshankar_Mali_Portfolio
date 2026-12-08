@@ -1,57 +1,60 @@
 ---
-title: "Engineering LoanIQ: Automating Enterprise Lending with AI"
-date: "2026-06-15"
-description: "A deep dive into how I architected an enterprise Loan Origination System using React, Node.js, OCR, and NLP to automate the underwriting process."
-tags: ["AI", "React", "Node.js", "Enterprise Architecture"]
+title: 'Engineering LoanIQ: Automating Enterprise Lending with AI'
+date: '2026-06-15'
+description: 'How I built an automated Loan Origination System with React 19, Node.js, OCR, and NLP to speed up credit underwriting.'
+tags: ['AI', 'React', 'Node.js', 'Enterprise Architecture']
 ---
 
 ## The Core Problem
 
-Enterprise lending is notoriously slow. Underwriters spend countless hours manually extracting data from KYC documents, pay stubs, and tax returns. This manual bottleneck limits scalability and introduces human error. 
+Manual loan underwriting creates an immediate bottleneck. Credit teams spend hours transcribing KYC records, salary slips, and tax filings by hand, which slows down approvals and introduces transcription mistakes.
 
-To solve this, I engineered **LoanIQ**—an AI-powered Loan Origination System (LOS) that completely automates the document extraction and risk assessment pipeline.
+To cut that turnaround time, I built **LoanIQ** — an AI-driven Loan Origination System (LOS) that automates document parsing, identity checks, and baseline risk scoring.
 
 ## System Architecture
 
-The architecture had to handle highly sensitive financial data while executing intensive machine learning tasks in real-time.
+The backend isolates financial records from model inference while keeping document processing responsive enough for interactive review.
 
 ```javascript
-// Example Node.js Controller for Biometric Validation Pipeline
+// Node.js controller orchestrating OCR, risk scoring, and face matching
 export const validateDocuments = async (req, res) => {
   try {
     const { documentImage, selfieImage } = req.body;
-    
-    // 1. Run OCR Extraction
+
+    // 1. Extract structured fields from the KYC document
     const extractedData = await ocrService.extract(documentImage);
-    
-    // 2. Run NLP Risk Analysis on extracted text
+
+    // 2. Score extracted financial records
     const riskScore = await nlpService.analyzeRisk(extractedData.financials);
-    
-    // 3. Biometric Verification
+
+    // 3. Compare document portrait against live selfie
     const isMatch = await visionService.verifyIdentity(documentImage, selfieImage);
-    
+
     return res.status(200).json({
       approved: isMatch && riskScore > 750,
       confidence: riskScore,
-      extractedData
+      extractedData,
     });
   } catch (error) {
-    return res.status(500).json({ error: "Validation Pipeline Failed" });
+    return res.status(500).json({ error: 'Validation Pipeline Failed' });
   }
-}
+};
 ```
 
 ### 1. The Frontend (React 19)
-The client interface was built using React 19 to leverage concurrent rendering. The dashboard provides real-time WebSockets feedback to loan officers as documents are processed in the background.
+
+I built the client application on React 19 concurrent rendering. As uploads finish each stage on the server, the officer dashboard updates status in place over WebSockets without forcing full reloads.
 
 ### 2. The AI Pipeline (OCR + NLP)
-When a user uploads a document, it hits a secure Node.js microservice. 
-- **Computer Vision (OpenCV):** Detects document boundaries and corrects skew.
-- **OCR:** Extracts structured JSON data from unstructured images.
-- **NLP:** Analyzes banking statements to detect spending anomalies or hidden liabilities.
+
+Uploaded scans pass through a Node.js intake service before reaching Python vision and language workers:
+
+- **Computer Vision (OpenCV):** Detects page corners, fixes skew, and normalizes contrast before text recognition.
+- **OCR:** Converts raw ID and income scans into validated JSON fields.
+- **NLP:** Flags irregular cash flows, overdraft clusters, and undisclosed liabilities across bank statements.
 
 ## The Results
 
-By implementing this pipeline, LoanIQ reduced manual underwriting time by **85%**, allowing loan officers to focus purely on edge cases and relationship management rather than data entry.
+Running this automated pipeline cut manual underwriting time by **85%**, letting loan officers concentrate on edge-case exceptions and borrower communication instead of data entry.
 
-*Building scalable AI isn't just about the model—it's about how elegantly you integrate it into the business workflow.*
+Reliable AI systems depend less on isolated model accuracy than on clear validation boundaries inside the application workflow.
