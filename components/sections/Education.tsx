@@ -1,4 +1,7 @@
+'use client';
+
 import { GraduationCap, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
+import { Reveal, StaggerItem, StaggerList } from '@/components/shared/MotionPrimitives';
 
 interface EducationItem {
   degree: string;
@@ -21,18 +24,18 @@ const educationJourney: EducationItem[] = [
     university: 'Savitribai Phule Pune University (SPPU)',
     period: '2023 – 2027',
     score: '9.53 CGPA',
-    scoreLabel: 'Cumulative CGPA',
+    scoreLabel: 'FY 10.0 · SY 9.32 · TY 9.29',
     location: 'Pune, Maharashtra',
     status: 'In progress',
     honors: [
       'Ranked 2nd College Topper across the engineering cohort',
-      'Maintained 9.53 CGPA across completed semesters',
+      'Maintained 9.53 CGPA across completed semesters (FY 10.0, SY 9.32, TY 9.29 SGPA)',
       'TCS CodeVita Season 13 Global Rank 2143 while representing BSIOTR',
       'Lead developer of ANTARIKSH-OS edge AI platform',
     ],
     coursework: [
       'Data Structures & Algorithms',
-      'Object-Oriented Programming (Java 21)',
+      'Object-Oriented Programming (Java)',
       'Database Management Systems',
       'Operating Systems',
       'Computer Networks',
@@ -46,14 +49,14 @@ const educationJourney: EducationItem[] = [
     institution: 'Jogeshwari Mata Secondary & Higher Secondary College',
     university: 'Maharashtra State Board (MSBSHSE)',
     period: '2021 – 2023',
-    score: '92.90 %ile',
-    scoreLabel: 'MHT-CET percentile',
+    score: '65.50% · 92.90 %ile',
+    scoreLabel: 'HSC Board · MHT-CET',
     location: 'Maharashtra, India',
     status: 'Completed',
     honors: [
-      'Placed 2nd College Topper in Higher Secondary Board Examinations',
+      'Scored 65.50% aggregate in MSBSHSE Class XII Board Examinations',
+      'Placed 2nd College Topper at Jogeshwari Mata Jr. College',
       'Scored 92.90 percentile in MHT-CET state engineering entrance',
-      'Distinction in Mathematics and Science',
     ],
     coursework: [
       'Higher Mathematics & Calculus',
@@ -86,7 +89,7 @@ const academicMetrics = [
   {
     value: '9.53',
     label: 'Overall CGPA',
-    subtitle: 'B.E. Computer Engineering',
+    subtitle: 'FY 10.0 · SY 9.32 · TY 9.29',
   },
   {
     value: 'Rank #2',
@@ -96,7 +99,7 @@ const academicMetrics = [
   {
     value: '92.90%',
     label: 'MHT-CET percentile',
-    subtitle: 'Engineering entrance',
+    subtitle: 'HSC Board: 65.50%',
   },
   {
     value: 'Rank #2',
@@ -112,7 +115,7 @@ export default function Education() {
       className="py-20 md:py-28 bg-background text-foreground border-t border-border"
     >
       <div className="max-w-7xl mx-auto px-6">
-        <div className="max-w-2xl mb-12">
+        <Reveal className="max-w-2xl mb-12">
           <p className="text-sm font-medium text-primary-ink mb-2">Education</p>
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">
             Academic record
@@ -121,29 +124,33 @@ export default function Education() {
             Consistent college topper standing alongside coursework in core computing theory and
             mathematics.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+        <StaggerList className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
           {academicMetrics.map((m) => (
-            <div key={m.label} className="p-5 sm:p-6 rounded-2xl border border-border bg-surface">
+            <StaggerItem
+              key={m.label}
+              className="p-5 sm:p-6 rounded-2xl border border-border bg-surface hover:border-border-strong transition-colors duration-150"
+            >
               <div className="text-2xl sm:text-3xl font-semibold text-foreground tabular-nums tracking-tight">
                 {m.value}
               </div>
               <div className="text-sm font-medium text-foreground mt-2">{m.label}</div>
               <div className="text-xs text-muted-foreground mt-0.5">{m.subtitle}</div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerList>
 
         <div className="space-y-6">
-          {educationJourney.map((item) => (
-            <article
+          {educationJourney.map((item, idx) => (
+            <Reveal
               key={item.degree}
+              delay={idx * 0.05}
               className="rounded-2xl border border-border bg-surface p-6 sm:p-8"
             >
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6 mb-6 border-b border-border">
                 <div className="flex items-start gap-4">
-                  <div className="p-2.5 rounded-xl bg-card border border-border text-muted-foreground shrink-0">
+                  <div className="p-2.5 rounded-xl bg-card border border-border text-primary-ink shrink-0">
                     <GraduationCap className="w-5 h-5" strokeWidth={1.5} />
                   </div>
                   <div>
@@ -223,7 +230,7 @@ export default function Education() {
                   </div>
                 )}
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

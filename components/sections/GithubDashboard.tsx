@@ -77,17 +77,18 @@ async function getGithubUser() {
   }
 }
 
-async function getRecentRepos() {
+async function getAllPublicRepos(): Promise<GithubRepo[]> {
   try {
     const res = await fetch(
-      'https://api.github.com/users/shiv123-coder/repos?sort=updated&per_page=6',
+      'https://api.github.com/users/shiv123-coder/repos?sort=updated&per_page=100',
       {
         signal: AbortSignal.timeout(3000),
         next: { revalidate: 3600 },
       }
     );
     if (!res.ok) return [];
-    return res.json();
+    const data = await res.json();
+    return Array.isArray(data) ? (data as GithubRepo[]) : [];
   } catch {
     return [];
   }
@@ -104,11 +105,15 @@ interface GithubRepo {
 }
 
 export default async function GithubDashboard() {
-  const [user, repos, leetcode] = await Promise.all([
+  const [user, allRepos, leetcode] = await Promise.all([
     getGithubUser(),
-    getRecentRepos(),
+    getAllPublicRepos(),
     getLeetCodeUser(),
   ]);
+
+  const repos = allRepos.slice(0, 6);
+  const totalStars = allRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+  const totalForks = allRepos.reduce((sum, r) => sum + (r.forks_count || 0), 0);
 
   return (
     <section
@@ -212,21 +217,21 @@ export default async function GithubDashboard() {
               </div>
             </div>
             <div className="p-5 rounded-2xl border border-border bg-surface flex items-center gap-4">
-              <div className="p-2.5 bg-card border border-border rounded-xl text-muted-foreground">
+              <div className="p-2.5 bg-card border border-border rounded-xl text-primary-ink">
                 <Star className="w-5 h-5" strokeWidth={1.5} />
               </div>
               <div>
-                <p className="text-2xl font-semibold text-foreground tabular-nums">10+</p>
-                <p className="text-xs text-muted-foreground">Stars earned</p>
+                <p className="text-2xl font-semibold text-foreground tabular-nums">{totalStars}</p>
+                <p className="text-xs text-muted-foreground">Repository stars</p>
               </div>
             </div>
             <div className="p-5 rounded-2xl border border-border bg-surface flex items-center gap-4">
-              <div className="p-2.5 bg-card border border-border rounded-xl text-muted-foreground">
+              <div className="p-2.5 bg-card border border-border rounded-xl text-primary-ink">
                 <GitFork className="w-5 h-5" strokeWidth={1.5} />
               </div>
               <div>
-                <p className="text-2xl font-semibold text-foreground tabular-nums">50+</p>
-                <p className="text-xs text-muted-foreground">2026 commits</p>
+                <p className="text-2xl font-semibold text-foreground tabular-nums">{totalForks}</p>
+                <p className="text-xs text-muted-foreground">Repository forks</p>
               </div>
             </div>
           </div>

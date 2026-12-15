@@ -1,11 +1,27 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { ExternalLink, CheckCircle2, ArrowRight, X, Maximize2, Cpu } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  ExternalLink,
+  CheckCircle2,
+  ArrowRight,
+  Maximize2,
+  Cpu,
+  Lock,
+  Layers,
+  ShieldCheck,
+} from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import Link from 'next/link';
-import Image, { StaticImageData } from 'next/image';
-import { cn } from '@/lib/utils';
+import Image, { type StaticImageData } from 'next/image';
+import {
+  AnimatedModal,
+  AnimatedTabBar,
+  EASE_UNSLOP,
+  Reveal,
+  type TabOption,
+} from '@/components/shared/MotionPrimitives';
 
 import muktiImg from '@/public/mukti-portal-preview.png';
 import loaniqImg from '@/public/loaniq-preview.png';
@@ -32,7 +48,12 @@ export interface ProjectItem {
   repo: string;
   caseStudy?: string;
   image?: StaticImageData;
-  isOngoing?: boolean;
+  architectureSpec?: {
+    eyebrow: string;
+    stages: { label: string; name: string }[];
+    footerLeft: string;
+    footerRight: string;
+  };
 }
 
 export const projectsList: ProjectItem[] = [
@@ -44,33 +65,42 @@ export const projectsList: ProjectItem[] = [
       'An edge-native AI architecture for satellite earth observation and disaster response. Implements radar-guided cloud removal, InSAR coherence flood mapping, and crop-stress vegetation indices tuned for offline inference on constrained hardware.',
     category: 'ai',
     categoryLabel: 'AI & Edge Systems',
-    status: 'ongoing',
-    statusBadge: 'Active development',
+    status: 'live',
+    statusBadge: 'Live & active',
     tech: ['FastAPI', 'PyTorch', 'ONNX Runtime', 'FFT Analysis', 'Next.js', 'Docker'],
     highlights: [
       'Radar-guided cloud penetration and SAR despeckling pipeline for all-weather imaging.',
       'Local offline inference engine built for edge deployment during disaster outages.',
       'InSAR coherence flood displacement and spectral crop-stress analytics.',
     ],
-    demo: '',
-    repo: 'https://github.com/shiv123-coder/ANTARIKSH-OS',
-    isOngoing: true,
+    demo: 'https://antriksh-os.vercel.app/',
+    repo: 'https://github.com/shiv123-coder/Antriksh-os',
+    architectureSpec: {
+      eyebrow: 'Offline SAR & Edge Inference Runtime',
+      stages: [
+        { label: 'Stage 01', name: 'SAR Despeckling' },
+        { label: 'Stage 02', name: 'InSAR Flood Map' },
+        { label: 'Stage 03', name: 'ONNX Edge Run' },
+      ],
+      footerLeft: 'PyTorch · ONNX · FFT',
+      footerRight: 'Local hardware target',
+    },
   },
   {
     id: 'loaniq',
     title: 'LoanIQ',
     subtitle: 'Automated AI loan origination pipeline',
     description:
-      'A loan origination platform automating end-to-end credit underwriting. Includes optical character recognition for identity document parsing, facial liveness verification, and explainable risk scoring.',
+      'A full-stack loan origination platform automating KYC verification and credit underwriting. Combines PAN card OCR extraction, MediaPipe biometric facial liveness checks, and deterministic rule-based risk scoring.',
     category: 'ai',
     categoryLabel: 'AI & Full-Stack',
     status: 'live',
     statusBadge: 'Hackathon finalist',
-    tech: ['React 19', 'FastAPI', 'Node.js', 'OpenCV', 'Firebase', 'NLP', 'Tailwind CSS'],
+    tech: ['React 19', 'FastAPI', 'Node.js', 'OpenCV', 'MediaPipe', 'Razorpay'],
     highlights: [
-      'Underwriting workflow shortening document review from 48 hours to under 45 seconds.',
-      'Facial liveness validation guarding against impersonation and replay spoofing.',
-      'NLP financial statement parsing with clear per-factor risk explanations.',
+      'PAN OCR field parsing paired with live MediaPipe facial liveness verification.',
+      '3-attempt IP lockout guard and explainable 0–900 credit eligibility scoring.',
+      'Automated PDF sanction letter generation with integrated Razorpay EMI links.',
     ],
     demo: 'https://loan-iq-ai.vercel.app',
     repo: 'https://github.com/shiv123-coder/LoanIQ-AI',
@@ -78,24 +108,24 @@ export const projectsList: ProjectItem[] = [
     image: loaniqImg,
   },
   {
-    id: 'mukti-portal',
-    title: 'Mukti Portal',
-    subtitle: 'Verifiable trust ecosystem for informal workers',
+    id: 'skybanking',
+    title: 'SkyBanking',
+    subtitle: 'Core banking system in Java 21',
     description:
-      'A digital trust platform empowering informal sector workers. Produces verifiable trust scores from work histories and peer validations so unbanked workers can document credibility for formal financial access.',
-    category: 'fullstack',
-    categoryLabel: 'Full-Stack',
-    status: 'prototype',
-    statusBadge: 'VYOMA 2026 merit',
-    tech: ['React', 'Firebase', 'Node.js', 'Python', 'Tailwind CSS', 'REST APIs'],
+      'A banking application implementing ACID-compliant relational transactions to prevent double-spending, secure peer-to-peer transfers, and multi-factor OTP validation with persistent audit logs.',
+    category: 'enterprise',
+    categoryLabel: 'Enterprise Java',
+    status: 'live',
+    statusBadge: 'Java 21',
+    tech: ['Java 21', 'Jakarta Servlets', 'PostgreSQL', 'Stripe API', 'Docker', 'Tomcat'],
     highlights: [
-      '1st Runner Up (₹2,500 prize) at the VYOMA 2026 National Prototype Contest.',
-      'Peer-to-peer validation workflow producing tamper-resistant trust ratings.',
-      'Micro-finance portal connecting informal workers with community lenders.',
+      'Relational database transaction locks guaranteeing consistent account balances.',
+      'Multi-factor OTP verification and encrypted session handling.',
+      'Stripe integration with webhook verification and ledger reconciliation.',
     ],
-    demo: 'https://mukti-portal.vercel.app/',
-    repo: 'https://github.com/shiv123-coder/Mukti-Portal',
-    image: muktiImg,
+    demo: 'https://skybanking.onrender.com',
+    repo: 'https://github.com/shiv123-coder/skybanking',
+    image: skybankingImg,
   },
   {
     id: 'visionkirana',
@@ -118,24 +148,102 @@ export const projectsList: ProjectItem[] = [
     image: visionKiranaImg,
   },
   {
-    id: 'skybanking',
-    title: 'SkyBanking',
-    subtitle: 'Core banking system in Java 21',
+    id: 'mukti-portal',
+    title: 'Mukti Portal',
+    subtitle: 'Verifiable trust ecosystem for informal workers',
     description:
-      'A banking application implementing ACID-compliant relational transactions to prevent double-spending, secure peer-to-peer transfers, and multi-factor OTP validation with audit logs.',
-    category: 'enterprise',
-    categoryLabel: 'Enterprise Java',
-    status: 'live',
-    statusBadge: 'Java 21',
-    tech: ['Java 21', 'Jakarta Servlets', 'PostgreSQL', 'Stripe API', 'Docker', 'Apache Tomcat'],
+      'A digital trust platform empowering informal sector workers. Produces verifiable trust scores from work histories and peer validations so unbanked workers can document credibility for formal financial access.',
+    category: 'fullstack',
+    categoryLabel: 'Full-Stack',
+    status: 'prototype',
+    statusBadge: 'VYOMA 2026 merit',
+    tech: ['React', 'Firebase', 'Node.js', 'Python', 'Tailwind CSS', 'REST APIs'],
     highlights: [
-      'Relational database transaction locks guaranteeing consistent account balances.',
-      'Multi-factor OTP verification and encrypted session handling.',
-      'Stripe integration with webhook verification and real-time ledger entries.',
+      '1st Runner Up (₹2,500 prize) at the VYOMA 2026 National Prototype Contest.',
+      'Peer-to-peer validation workflow producing tamper-resistant trust ratings.',
+      'Micro-finance portal connecting informal workers with community lenders.',
     ],
-    demo: 'https://skybanking.onrender.com',
-    repo: 'https://github.com/shiv123-coder/skybanking',
-    image: skybankingImg,
+    demo: 'https://mukti-portal.vercel.app/',
+    repo: '',
+    image: muktiImg,
+  },
+  {
+    id: 'taskflow',
+    title: 'TaskFlow',
+    subtitle: 'MERN task management workspace with JWT auth',
+    description:
+      'Full-stack productivity and collaboration workspace engineered on the MERN stack. Implements stateless JWT sessions, salted bcrypt password hashing, and MongoDB Atlas indexed project filtering.',
+    category: 'fullstack',
+    categoryLabel: 'MERN Full-Stack',
+    status: 'live',
+    statusBadge: 'Live',
+    tech: ['React', 'Node.js', 'Express.js', 'MongoDB Atlas', 'JWT', 'bcrypt'],
+    highlights: [
+      'Stateless JWT authentication flow with bcrypt salted password verification.',
+      'Indexed MongoDB Atlas schemas supporting fast priority and status filtering.',
+      'Responsive kanban and list state synchronization over REST endpoints.',
+    ],
+    demo: 'https://task-flow-sage-ten.vercel.app',
+    repo: 'https://github.com/shiv123-coder/TaskFlow',
+    architectureSpec: {
+      eyebrow: 'MERN Workspace & JWT Guard Pipeline',
+      stages: [
+        { label: 'Auth', name: 'JWT + bcrypt' },
+        { label: 'API', name: 'Express REST' },
+        { label: 'Store', name: 'MongoDB Atlas' },
+      ],
+      footerLeft: 'React · Node.js · Express',
+      footerRight: 'Stateless session model',
+    },
+  },
+  {
+    id: 'techpulse',
+    title: 'TechPulse',
+    subtitle: 'Role-based hardware e-commerce platform',
+    description:
+      'Full-stack storefront and admin inventory console featuring middleware-enforced role-based access control, persistent cart state, and server-validated product catalog mutations.',
+    category: 'fullstack',
+    categoryLabel: 'MERN Full-Stack',
+    status: 'live',
+    statusBadge: 'Live',
+    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'RBAC', 'Tailwind CSS'],
+    highlights: [
+      'Route-level RBAC middleware isolating customer checkout from admin catalog controls.',
+      'Server-side inventory stock checks and order state transition guards.',
+      'Clean responsive catalog search, specification filtering, and cart persistence.',
+    ],
+    demo: 'https://techpulse-store-mali.vercel.app',
+    repo: 'https://github.com/shiv123-coder/TechPulse',
+    architectureSpec: {
+      eyebrow: 'RBAC Commerce & Inventory Engine',
+      stages: [
+        { label: 'Guard', name: 'RBAC Middleware' },
+        { label: 'Cart', name: 'Order Validate' },
+        { label: 'Admin', name: 'Inventory Sync' },
+      ],
+      footerLeft: 'React · Express · MongoDB',
+      footerRight: 'Role-isolated REST API',
+    },
+  },
+  {
+    id: 'midwaycafe',
+    title: 'MidwayCafe',
+    subtitle: 'Restaurant e-commerce and kitchen order system',
+    description:
+      'A restaurant ordering and fulfillment application structured in Laravel MVC, with dynamic Blade views, session cart totals, Dockerized runtime, and invoice persistence in PostgreSQL.',
+    category: 'fullstack',
+    categoryLabel: 'Full-Stack',
+    status: 'live',
+    statusBadge: 'Laravel & Docker',
+    tech: ['PHP 8.2', 'Laravel 11', 'Blade', 'PostgreSQL', 'Docker', 'Render'],
+    highlights: [
+      'Model-View-Controller architecture with server-rendered Blade templates.',
+      'Session cart management calculating line items, taxes, and order totals.',
+      'Containerized Docker configuration wired to PostgreSQL invoice logging.',
+    ],
+    demo: 'https://midwaycafe-restaurant-e-commerce-system.onrender.com/',
+    repo: 'https://github.com/shiv123-coder/MidwayCafe-Restaurant-E-Commerce-System',
+    image: midwaycafeImg,
   },
   {
     id: 'coral-reef',
@@ -174,32 +282,12 @@ export const projectsList: ProjectItem[] = [
       'Parameterized SQL queries protecting client transactions and agreements.',
     ],
     demo: 'https://drivezone-project.onrender.com/',
-    repo: 'https://github.com/shiv123-coder/DriveZone',
+    repo: 'https://github.com/shiv123-coder/DriveZone-Project',
     image: drivezoneImg,
-  },
-  {
-    id: 'midwaycafe',
-    title: 'MidwayCafe',
-    subtitle: 'Restaurant e-commerce and kitchen order system',
-    description:
-      'A restaurant ordering and fulfillment application structured in Laravel MVC, with dynamic Blade views, cart totals, and receipt persistence in PostgreSQL.',
-    category: 'fullstack',
-    categoryLabel: 'Full-Stack',
-    status: 'live',
-    statusBadge: 'Live',
-    tech: ['PHP 8.2', 'Laravel 11', 'PostgreSQL', 'Tailwind CSS', 'Render'],
-    highlights: [
-      'Model-View-Controller architecture with server-rendered Blade templates.',
-      'Session cart management calculating line items, taxes, and totals.',
-      'Relational order logging and digital invoice generation.',
-    ],
-    demo: 'https://midwaycafe-restaurant-e-commerce-system.onrender.com/',
-    repo: 'https://github.com/shiv123-coder/Restaurant_Ecommerce_System_Laravel',
-    image: midwaycafeImg,
   },
 ];
 
-const categoryTabs: { id: ProjectCategory; label: string; count: number }[] = [
+const categoryTabs: TabOption<ProjectCategory>[] = [
   { id: 'all', label: 'All', count: projectsList.length },
   {
     id: 'ai',
@@ -227,30 +315,21 @@ export default function Projects() {
       ? projectsList
       : projectsList.filter((p) => p.category === activeCategory);
 
-  useEffect(() => {
-    if (!selectedProject) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedProject(null);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProject]);
-
   return (
     <section
       id="projects"
       className="py-20 md:py-28 bg-background text-foreground border-t border-border"
     >
       <div className="max-w-7xl mx-auto px-6">
-        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <Reveal className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-primary-ink mb-2">Selected work</p>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">
               Projects and systems
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              Edge AI inference tools, underwriting engines, and relational enterprise systems built
-              from schema to deployment.
+              Edge AI inference tools, underwriting engines, and full-stack web systems built from
+              relational schema design to live deployment.
             </p>
           </div>
 
@@ -258,74 +337,70 @@ export default function Projects() {
             href="https://github.com/shiv123-coder"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 px-4 rounded-full text-xs font-medium bg-surface hover:bg-surface-raised text-foreground border border-border transition-colors duration-150 shrink-0 self-start md:self-auto"
+            className="inline-flex h-10 items-center gap-2 px-4 rounded-full text-xs font-medium bg-surface hover:bg-surface-raised text-foreground border border-border-strong transition-colors duration-150 shrink-0 self-start md:self-auto"
           >
             <FaGithub className="w-4 h-4" />
             <span>GitHub repositories</span>
             <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
           </Link>
+        </Reveal>
+
+        <div className="mb-10 pb-4 border-b border-border flex items-center justify-between flex-wrap gap-4">
+          <AnimatedTabBar
+            tabs={categoryTabs}
+            activeId={activeCategory}
+            onChange={setActiveCategory}
+            layoutId="projects-filter-tab"
+          />
+          <span className="text-xs font-mono text-muted-foreground tabular-nums">
+            Showing {filteredProjects.length} of {projectsList.length} systems
+          </span>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 mb-10 pb-4 border-b border-border">
-          {categoryTabs.map((tab) => {
-            const isActive = activeCategory === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveCategory(tab.id)}
-                className={cn(
-                  'inline-flex h-8 items-center gap-2 px-3.5 rounded-full text-xs font-medium transition-colors duration-150 cursor-pointer',
-                  isActive
-                    ? 'bg-foreground text-background'
-                    : 'bg-surface text-muted-foreground hover:text-foreground border border-border'
-                )}
-              >
-                <span>{tab.label}</span>
-                <span className="font-mono text-[11px] tabular-nums opacity-80">{tab.count}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {filteredProjects.map((project) => (
-            <article
+            <motion.article
+              layout
               key={project.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: EASE_UNSLOP }}
               className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface hover:border-border-strong transition-colors duration-150"
             >
-              <div className="relative h-60 sm:h-68 w-full overflow-hidden border-b border-border bg-card">
-                {project.isOngoing ? (
-                  <div className="h-full w-full p-6 flex flex-col justify-between bg-card">
+              <div className="relative h-60 sm:h-68 w-full overflow-hidden border-b border-border bg-surface-raised/60 p-2">
+                {project.architectureSpec ? (
+                  <div className="relative h-full w-full p-5 rounded-xl border border-border bg-[#12110f] text-[#efe9de] flex flex-col justify-between overflow-hidden">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-mono text-muted-foreground">
+                      <span className="text-xs font-mono text-[#aaa398]">
                         {project.categoryLabel}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface text-warning border border-border">
-                        <span className="w-1.5 h-1.5 rounded-full bg-warning" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#1c1a18] text-[#fbbf24] border border-white/10">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#34d399]" />
                         <span>{project.statusBadge}</span>
                       </span>
                     </div>
 
                     <div className="my-auto">
-                      <div className="inline-flex items-center gap-2 text-xs font-medium text-primary-ink mb-2">
-                        <Cpu className="w-4 h-4" strokeWidth={1.5} />
-                        <span>Offline SAR &amp; Edge Inference Runtime</span>
+                      <div className="inline-flex items-center gap-2 text-xs font-medium text-[#fbbf24] mb-2.5">
+                        {project.id === 'antariksh-os' ? (
+                          <Cpu className="w-4 h-4" strokeWidth={1.5} />
+                        ) : project.id === 'techpulse' ? (
+                          <ShieldCheck className="w-4 h-4" strokeWidth={1.5} />
+                        ) : (
+                          <Layers className="w-4 h-4" strokeWidth={1.5} />
+                        )}
+                        <span>{project.architectureSpec.eyebrow}</span>
                       </div>
-                      <div className="grid grid-cols-3 gap-2.5 pt-2">
-                        {[
-                          { label: 'Stage 01', name: 'SAR Despeckling' },
-                          { label: 'Stage 02', name: 'InSAR Flood Map' },
-                          { label: 'Stage 03', name: 'ONNX Edge Run' },
-                        ].map((stage) => (
+                      <div className="grid grid-cols-3 gap-2.5">
+                        {project.architectureSpec.stages.map((stage) => (
                           <div
                             key={stage.label}
-                            className="p-3 rounded-xl bg-surface border border-border"
+                            className="p-3 rounded-xl bg-[#1c1a18] border border-white/10"
                           >
-                            <div className="text-[11px] font-mono text-muted-foreground">
+                            <div className="text-[11px] font-mono text-[#8a847a]">
                               {stage.label}
                             </div>
-                            <div className="text-xs font-medium text-foreground mt-1">
+                            <div className="text-xs font-medium text-[#efe9de] mt-1">
                               {stage.name}
                             </div>
                           </div>
@@ -333,13 +408,20 @@ export default function Projects() {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs font-mono text-muted-foreground border-t border-border pt-3">
-                      <span>PyTorch · ONNX · FFT</span>
-                      <span>Local hardware target</span>
+                    <div className="flex items-center justify-between text-xs font-mono text-[#8a847a] border-t border-white/10 pt-3">
+                      <span>{project.architectureSpec.footerLeft}</span>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="inline-flex items-center gap-1 text-[#fbbf24] hover:underline cursor-pointer"
+                      >
+                        <Maximize2 className="w-3 h-3" strokeWidth={1.5} />
+                        <span>Inspect</span>
+                      </button>
                     </div>
                   </div>
                 ) : (
-                  <>
+                  <div className="relative h-full w-full rounded-xl overflow-hidden border border-border bg-card">
                     <Image
                       src={project.image!}
                       alt={project.title}
@@ -351,13 +433,14 @@ export default function Projects() {
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="absolute bottom-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-background/90 border border-border text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-150 cursor-pointer shadow-sm"
+                      className="absolute bottom-2.5 right-2.5 inline-flex h-8 items-center gap-1.5 px-2.5 rounded-lg bg-[#12110f]/85 hover:bg-[#12110f] border border-white/15 text-[#efe9de] text-xs font-medium backdrop-blur-sm opacity-90 sm:opacity-80 sm:group-hover:opacity-100 transition-opacity duration-150 cursor-pointer shadow-sm"
                       title="Inspect project details"
                       aria-label={`Inspect ${project.title}`}
                     >
-                      <Maximize2 className="w-4 h-4" strokeWidth={1.5} />
+                      <Maximize2 className="w-3.5 h-3.5 text-[#fbbf24]" strokeWidth={1.5} />
+                      <span>Inspect</span>
                     </button>
-                  </>
+                  </div>
                 )}
               </div>
 
@@ -407,12 +490,8 @@ export default function Projects() {
                 </div>
 
                 <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    {project.isOngoing ? (
-                      <span className="text-xs font-medium text-muted-foreground">
-                        In active development
-                      </span>
-                    ) : project.demo ? (
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {project.demo && (
                       <a
                         href={project.demo}
                         target="_blank"
@@ -422,7 +501,7 @@ export default function Projects() {
                         <span>Live demo</span>
                         <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
                       </a>
-                    ) : null}
+                    )}
 
                     {project.caseStudy && (
                       <Link
@@ -435,7 +514,7 @@ export default function Projects() {
                     )}
                   </div>
 
-                  {project.repo && (
+                  {project.repo ? (
                     <a
                       href={project.repo}
                       target="_blank"
@@ -445,37 +524,82 @@ export default function Projects() {
                       <FaGithub className="w-3.5 h-3.5" />
                       <span>Source</span>
                     </a>
+                  ) : (
+                    <span className="inline-flex h-9 items-center gap-1.5 px-3.5 rounded-full text-xs font-mono text-muted-foreground bg-card border border-border">
+                      <Lock className="w-3 h-3" strokeWidth={1.5} />
+                      <span>Private repository</span>
+                    </span>
                   )}
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
 
-      {selectedProject && (
-        <div
-          onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/45 dark:bg-black/75 backdrop-blur-sm overflow-y-auto"
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-modal-title"
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-2xl text-card-foreground my-auto"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedProject(null)}
-              className="absolute top-5 right-5 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer"
-              aria-label="Close modal"
-            >
-              <X className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+      <AnimatedModal
+        open={Boolean(selectedProject)}
+        onClose={() => setSelectedProject(null)}
+        title={selectedProject?.title ?? ''}
+        subtitle={selectedProject?.subtitle}
+        badge={
+          selectedProject ? (
+            <span className="text-xs font-medium text-primary-ink">
+              {selectedProject.categoryLabel} · {selectedProject.statusBadge}
+            </span>
+          ) : undefined
+        }
+        maxWidthClass="max-w-3xl"
+        footer={
+          selectedProject && (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                {selectedProject.demo && (
+                  <a
+                    href={selectedProject.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-9 items-center gap-2 px-5 rounded-full text-xs font-medium bg-primary hover:bg-primary/90 text-primary-foreground transition-colors duration-150"
+                  >
+                    <span>Open live demo</span>
+                    <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  </a>
+                )}
+                {selectedProject.repo ? (
+                  <a
+                    href={selectedProject.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-9 items-center gap-2 px-5 rounded-full text-xs font-medium bg-card hover:bg-surface-raised text-foreground border border-border transition-colors duration-150"
+                  >
+                    <FaGithub className="w-4 h-4" />
+                    <span>GitHub repository</span>
+                  </a>
+                ) : (
+                  <span className="inline-flex h-9 items-center gap-1.5 px-4 rounded-full text-xs font-mono bg-card text-muted-foreground border border-border">
+                    <Lock className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <span>Private repository</span>
+                  </span>
+                )}
+              </div>
 
-            {selectedProject.image && (
-              <div className="relative h-60 sm:h-72 w-full rounded-xl overflow-hidden border border-border mb-6 bg-surface">
+              {selectedProject.caseStudy && (
+                <Link
+                  href={selectedProject.caseStudy}
+                  className="inline-flex h-9 items-center gap-1.5 px-4 rounded-full text-xs font-medium text-primary-ink hover:underline"
+                >
+                  <span>Read case study</span>
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                </Link>
+              )}
+            </div>
+          )
+        }
+      >
+        {selectedProject && (
+          <div className="p-6 space-y-6">
+            {selectedProject.image ? (
+              <div className="relative h-60 sm:h-72 w-full rounded-xl overflow-hidden border border-border bg-surface">
                 <Image
                   src={selectedProject.image}
                   alt={selectedProject.title}
@@ -484,25 +608,30 @@ export default function Projects() {
                   className="object-cover object-top"
                 />
               </div>
-            )}
+            ) : selectedProject.architectureSpec ? (
+              <div className="p-5 rounded-xl bg-[#12110f] text-[#efe9de] border border-border-strong space-y-4">
+                <div className="text-xs font-mono text-[#fbbf24]">
+                  {selectedProject.architectureSpec.eyebrow}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {selectedProject.architectureSpec.stages.map((stage) => (
+                    <div
+                      key={stage.label}
+                      className="p-3.5 rounded-xl bg-[#1c1a18] border border-white/10"
+                    >
+                      <div className="text-[11px] font-mono text-[#8a847a]">{stage.label}</div>
+                      <div className="text-sm font-medium text-[#efe9de] mt-1">{stage.name}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h3
-                id="project-modal-title"
-                className="text-2xl font-semibold text-foreground tracking-tight"
-              >
-                {selectedProject.title}
-              </h3>
-              <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-surface text-muted-foreground border border-border">
-                {selectedProject.statusBadge}
-              </span>
-            </div>
-            <p className="text-sm text-primary-ink mb-4">{selectedProject.subtitle}</p>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+            <p className="text-sm text-muted-foreground leading-relaxed">
               {selectedProject.description}
             </p>
 
-            <div className="p-4 rounded-xl bg-surface border border-border space-y-2 mb-6">
+            <div className="p-4 rounded-xl bg-surface border border-border space-y-2">
               <div className="text-xs font-medium text-foreground mb-1">System highlights</div>
               {selectedProject.highlights.map((hl, i) => (
                 <div key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -515,7 +644,7 @@ export default function Projects() {
               ))}
             </div>
 
-            <div className="flex flex-wrap gap-1.5 mb-6">
+            <div className="flex flex-wrap gap-1.5">
               {selectedProject.tech.map((t) => (
                 <span
                   key={t}
@@ -525,34 +654,9 @@ export default function Projects() {
                 </span>
               ))}
             </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
-              {selectedProject.demo && (
-                <a
-                  href={selectedProject.demo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-10 items-center gap-2 px-5 rounded-full text-xs font-medium bg-primary hover:bg-primary/90 text-primary-foreground transition-colors duration-150"
-                >
-                  <span>Open live demo</span>
-                  <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
-                </a>
-              )}
-              {selectedProject.repo && (
-                <a
-                  href={selectedProject.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-10 items-center gap-2 px-5 rounded-full text-xs font-medium bg-surface hover:bg-surface-raised text-foreground border border-border transition-colors duration-150"
-                >
-                  <FaGithub className="w-4 h-4" />
-                  <span>GitHub repository</span>
-                </a>
-              )}
-            </div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatedModal>
     </section>
   );
 }

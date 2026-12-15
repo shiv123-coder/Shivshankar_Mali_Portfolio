@@ -2,6 +2,7 @@ import { getPostBySlug, getAllPosts } from '@/lib/mdx';
 import { MDXRemote, type MDXRemoteProps } from 'next-mdx-remote/rsc';
 import rehypePrettyCode from 'rehype-pretty-code';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 
 export async function generateStaticParams() {
@@ -14,6 +15,9 @@ export async function generateStaticParams() {
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
+  if (!post) {
+    notFound();
+  }
 
   const mdxOptions: MDXRemoteProps['options'] = {
     mdxOptions: {

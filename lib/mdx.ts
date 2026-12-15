@@ -15,9 +15,12 @@ export type BlogPost = {
   content: string;
 };
 
-export const getPostBySlug = (slug: string): BlogPost => {
+export const getPostBySlug = (slug: string): BlogPost | null => {
   const realSlug = slug.replace(/\.mdx$/, "");
   const filePath = path.join(rootDirectory, `${realSlug}.mdx`);
+  if (!fs.existsSync(filePath)) {
+    return null;
+  }
   const fileContent = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(fileContent);
 
@@ -36,11 +39,12 @@ export const getAllPosts = (): BlogPost[] => {
   if (!fs.existsSync(rootDirectory)) {
     return [];
   }
-  
+
   const files = fs.readdirSync(rootDirectory);
   const posts = files
     .filter((file) => file.endsWith(".mdx"))
     .map((file) => getPostBySlug(file))
+    .filter((post): post is BlogPost => post !== null)
     .sort((post1, post2) => (post1.date > post2.date ? -1 : 1));
 
   return posts;

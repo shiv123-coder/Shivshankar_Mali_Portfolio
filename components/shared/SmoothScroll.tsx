@@ -2,19 +2,18 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { MotionConfig } from "framer-motion";
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    // 1. Never hijack touch on mobile / touchscreens / reduced-motion.
-    // Native GPU compositor scrolling provides 120Hz smooth scrolling with 0ms INP.
-    const isTouch = 
-      typeof window !== "undefined" && 
-      ("ontouchstart" in window || 
-       navigator.maxTouchPoints > 0 || 
-       window.matchMedia("(pointer: coarse)").matches ||
-       window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    // 1. Respect coarse-pointer mobile devices and reduced-motion preferences;
+    // hybrid laptops still use smooth wheel scrolling while leaving touch native.
+    const skipSmoothScroll =
+      typeof window !== "undefined" &&
+      (window.matchMedia("(pointer: coarse)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-    if (isTouch) {
+    if (skipSmoothScroll) {
       return;
     }
 
@@ -78,5 +77,5 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     };
   }, []);
 
-  return <>{children}</>;
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

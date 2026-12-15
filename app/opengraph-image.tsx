@@ -8,14 +8,14 @@ export default function Image() {
   return new ImageResponse(
     <div
       style={{
-        background: '#fbfbfd',
+        background: '#f7f4ee',
         width: '100%',
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '72px 84px',
-        color: '#1d1d1f',
+        color: '#1f1b16',
         fontFamily: 'sans-serif',
       }}
     >
@@ -31,8 +31,8 @@ export default function Image() {
             width: '56px',
             height: '56px',
             borderRadius: '14px',
-            background: '#1d1d1f',
-            color: '#ffffff',
+            background: '#161513',
+            color: '#f59e0b',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -43,7 +43,7 @@ export default function Image() {
         >
           SM
         </div>
-        <span style={{ fontSize: '24px', color: '#6e6e73', fontWeight: 500 }}>Portfolio</span>
+        <span style={{ fontSize: '24px', color: '#5e554a', fontWeight: 500 }}>Portfolio</span>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
@@ -61,7 +61,7 @@ export default function Image() {
         <p
           style={{
             fontSize: '34px',
-            color: '#0066cc',
+            color: '#b45309',
             fontWeight: 500,
             margin: 0,
           }}
@@ -75,10 +75,10 @@ export default function Image() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          borderTop: '1px solid rgba(29,29,31,0.12)',
+          borderTop: '1px solid rgba(31,27,22,0.12)',
           paddingTop: '28px',
           fontSize: '22px',
-          color: '#6e6e73',
+          color: '#5e554a',
         }}
       >
         <span>JSPM&apos;s BSIOTR, Pune · Class of 2027</span>

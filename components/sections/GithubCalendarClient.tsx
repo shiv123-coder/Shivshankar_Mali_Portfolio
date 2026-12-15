@@ -22,8 +22,8 @@ export default function GithubCalendarClient() {
         username="shiv123-coder"
         colorScheme={colorScheme}
         theme={{
-          light: ['#ebedf0', '#b6d8ff', '#66b0ff', '#1e88ff', '#0066cc'],
-          dark: ['#1d1d21', '#0f3359', '#155496', '#1d77d4', '#2997ff'],
+          light: ['#e8dfd0', '#fde68a', '#f59e0b', '#d97706', '#92400e'],
+          dark: ['#262421', '#451a03', '#92400e', '#d97706', '#f59e0b'],
         }}
         fontSize={13}
         blockSize={12}

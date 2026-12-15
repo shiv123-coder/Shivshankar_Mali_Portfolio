@@ -4,6 +4,8 @@ import './globals.css';
 import Navbar from '@/components/shared/Navbar';
 import CommandPalette from '@/components/shared/CommandPalette';
 import Footer from '@/components/shared/Footer';
+import SmoothScroll from '@/components/shared/SmoothScroll';
+import { ScrollProgressBar } from '@/components/shared/MotionPrimitives';
 import { ThemeProvider } from '@/components/shared/ThemeProvider';
 import { Toaster } from 'sonner';
 
@@ -54,17 +56,20 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Navbar />
-          <CommandPalette />
-          {children}
-          <Footer />
-          <Toaster
-            position="bottom-right"
-            toastOptions={{
-              className:
-                '!bg-card !text-card-foreground !border !border-border !rounded-2xl !shadow-lg',
-            }}
-          />
+          <SmoothScroll>
+            <ScrollProgressBar />
+            <Navbar />
+            <CommandPalette />
+            {children}
+            <Footer />
+            <Toaster
+              position="bottom-right"
+              toastOptions={{
+                className:
+                  '!bg-card !text-card-foreground !border !border-border-strong !rounded-2xl !shadow-lg',
+              }}
+            />
+          </SmoothScroll>
         </ThemeProvider>
       </body>
     </html>

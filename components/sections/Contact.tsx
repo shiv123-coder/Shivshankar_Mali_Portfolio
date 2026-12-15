@@ -16,6 +16,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode, SiCodechef } from 'react-icons/si';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { Reveal } from '@/components/shared/MotionPrimitives';
 
 const inquiryOptions = [
   { value: 'Paid Internship', label: 'Paid internship (Summer or 6-month)' },
@@ -34,13 +35,17 @@ export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [selectedInquiry, setSelectedInquiry] = useState(inquiryOptions[0].value);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('shivashankrmali7@gmail.com');
-    setCopiedEmail(true);
-    toast.success('Email copied to clipboard', {
-      description: 'shivashankrmali7@gmail.com',
-    });
-    setTimeout(() => setCopiedEmail(false), 2500);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('shivashankrmali7@gmail.com');
+      setCopiedEmail(true);
+      toast.success('Email copied to clipboard', {
+        description: 'shivashankrmali7@gmail.com',
+      });
+      setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {
+      toast.error('Clipboard unavailable');
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -112,7 +117,7 @@ export default function Contact() {
       className="py-20 md:py-28 bg-surface text-foreground border-t border-border"
     >
       <div className="max-w-7xl mx-auto px-6">
-        <div className="max-w-2xl mb-12">
+        <Reveal className="max-w-2xl mb-12">
           <p className="text-sm font-medium text-primary-ink mb-2">Contact</p>
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">
             Get in touch
@@ -121,10 +126,10 @@ export default function Contact() {
             Open to paid internships and software engineering roles (remote or in Pune, Bengaluru,
             Hyderabad, Mumbai, and Delhi-NCR).
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 space-y-4">
+          <Reveal delay={0.04} className="lg:col-span-5 space-y-4">
             <div className="p-6 sm:p-8 rounded-2xl border border-border bg-card space-y-6">
               <div className="p-4 rounded-xl bg-surface border border-border">
                 <div className="flex items-center gap-2 text-xs font-medium text-positive mb-1">
@@ -253,9 +258,9 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-border bg-card">
+          <Reveal delay={0.08} className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-border bg-card">
             <div className="mb-6">
               <h3 className="text-xl font-semibold text-foreground tracking-tight">
                 Send a message
@@ -301,6 +306,7 @@ export default function Contact() {
                     type="text"
                     id="name"
                     name="name"
+                    autoComplete="name"
                     required
                     disabled={isSubmitting || isSuccess}
                     className="w-full h-11 bg-surface border border-input rounded-xl px-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors duration-150 disabled:opacity-50"
@@ -316,6 +322,7 @@ export default function Contact() {
                     type="email"
                     id="email"
                     name="email"
+                    autoComplete="email"
                     required
                     disabled={isSubmitting || isSuccess}
                     className="w-full h-11 bg-surface border border-input rounded-xl px-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors duration-150 disabled:opacity-50"
@@ -364,7 +371,7 @@ export default function Contact() {
                 )}
               </button>
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

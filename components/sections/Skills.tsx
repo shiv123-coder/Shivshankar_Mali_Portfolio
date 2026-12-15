@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Terminal, Cpu, Layers, CheckCircle2, Database, Layout } from 'lucide-react';
 import {
   SiReact,
@@ -23,11 +24,20 @@ import {
   SiOpencv,
   SiPostman,
   SiCplusplus,
+  SiLaravel,
+  SiSpringboot,
 } from 'react-icons/si';
 import { FaJava } from 'react-icons/fa6';
 import type { IconType } from 'react-icons';
-import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import {
+  AnimatedTabBar,
+  EASE_UNSLOP,
+  Reveal,
+  StaggerItem,
+  StaggerList,
+  type TabOption,
+} from '@/components/shared/MotionPrimitives';
 
 type CategoryId = 'all' | 'frontend' | 'backend' | 'database' | 'ai_tools';
 
@@ -39,31 +49,26 @@ interface SkillItem {
   context: string;
 }
 
-const filterTabs: {
-  id: CategoryId;
-  label: string;
-  icon: LucideIcon;
-  count: number;
-}[] = [
-  { id: 'all', label: 'All', icon: Layers, count: 22 },
+const filterTabs: TabOption<CategoryId>[] = [
+  { id: 'all', label: 'All', icon: Layers, count: 24 },
   { id: 'frontend', label: 'Frontend', icon: Layout, count: 6 },
-  { id: 'backend', label: 'Backend', icon: Terminal, count: 6 },
+  { id: 'backend', label: 'Backend', icon: Terminal, count: 8 },
   { id: 'database', label: 'Data & Cloud', icon: Database, count: 5 },
   { id: 'ai_tools', label: 'AI & DevOps', icon: Cpu, count: 5 },
 ];
 
 const corePillars = [
   {
-    title: 'Java 21 & Algorithms',
+    title: 'Java & Algorithms',
     badge: 'Algorithms',
     icon: FaJava,
     description:
-      'Primary language for competitive programming and backend services. 300+ solved problems across LeetCode and CodeChef; CodeVita Rank 2143.',
+      'Primary language for competitive programming and backend services. 302+ solved problems across LeetCode and CodeChef; CodeVita Rank 2143.',
     highlights: [
-      '300+ DSA problems solved',
+      '302+ DSA problems solved',
       'TCS CodeVita Global Rank 2143',
-      'Multithreading & Collections',
-      'Jakarta Servlets & JDBC',
+      'Spring Boot, Servlets & JDBC',
+      'AES-256 & PreparedStatements',
     ],
   },
   {
@@ -71,12 +76,12 @@ const corePillars = [
     badge: 'Frontend',
     icon: SiNextdotjs,
     description:
-      'Production web applications using React 19, TypeScript, and Tailwind CSS with server rendering and incremental revalidation.',
+      'Production web applications using React 19, TypeScript, and Tailwind CSS with server rendering and accessible keyboard workflows.',
     highlights: [
       'React 19 & App Router',
       'Server Components (RSC)',
       'Strict TypeScript',
-      'Responsive light/dark systems',
+      'Responsive light & dark themes',
     ],
   },
   {
@@ -84,10 +89,10 @@ const corePillars = [
     badge: 'AI Systems',
     icon: SiPytorch,
     description:
-      'Building ANTARIKSH-OS for local satellite radar cloud removal with FFT and PyTorch, alongside LoanIQ OCR underwriting pipelines.',
+      'Building ANTARIKSH-OS for local satellite observation and LoanIQ OCR/biometric underwriting alongside Vision Kirana CV pipelines.',
     highlights: [
       'ANTARIKSH-OS Edge AI',
-      'OpenCV preprocessing',
+      'OpenCV & MediaPipe liveness',
       'PyTorch & ONNX Runtime',
       'Explainable risk scoring',
     ],
@@ -97,12 +102,12 @@ const corePillars = [
     badge: 'Backend',
     icon: SiPostgresql,
     description:
-      'ACID-compliant schema modeling, indexed SQL queries, REST services in FastAPI and Express, and containerized Docker deployments.',
+      'ACID-compliant schema modeling, indexed SQL queries, REST services across FastAPI, Spring Boot, Express, Laravel, and Docker.',
     highlights: [
-      'PostgreSQL & MySQL',
-      'FastAPI & Express.js',
-      'Docker workflows',
-      'GitHub Actions CI/CD',
+      'PostgreSQL, MySQL 8 & MongoDB',
+      'FastAPI, Express & Laravel',
+      'Dockerized deployments',
+      'JWT, bcrypt & RBAC auth',
     ],
   },
 ];
@@ -141,7 +146,7 @@ const allSkills: SkillItem[] = [
     category: 'frontend',
     icon: SiFramer,
     tag: 'Motion',
-    context: 'UI transitions',
+    context: 'Spring & layout UI motion',
   },
   {
     name: 'Vite & PWA',
@@ -151,60 +156,74 @@ const allSkills: SkillItem[] = [
     context: 'Offline-capable web apps',
   },
   {
-    name: 'Java 21',
+    name: 'Java 17/21',
     category: 'backend',
     icon: FaJava,
     tag: 'Primary',
-    context: '300+ DSA · Enterprise backend',
+    context: '302+ DSA & backend APIs',
+  },
+  {
+    name: 'Spring Boot',
+    category: 'backend',
+    icon: SiSpringboot,
+    tag: 'Enterprise',
+    context: 'SkyBanking REST & JDBC',
   },
   {
     name: 'Python',
     category: 'backend',
     icon: SiPython,
     tag: 'AI & APIs',
-    context: 'FastAPI · Model pipelines',
+    context: 'FastAPI & model workers',
   },
   {
     name: 'FastAPI',
     category: 'backend',
     icon: SiFastapi,
     tag: 'API server',
-    context: 'Async Python services',
+    context: 'Async Python inference',
   },
   {
     name: 'Node.js',
     category: 'backend',
     icon: SiNodedotjs,
     tag: 'Runtime',
-    context: 'Full-stack services',
+    context: 'MERN & event-driven services',
   },
   {
     name: 'Express.js',
     category: 'backend',
     icon: SiExpress,
     tag: 'REST',
-    context: 'LoanIQ & microservices',
+    context: 'LoanIQ, DriveZone, TechPulse',
+  },
+  {
+    name: 'PHP & Laravel',
+    category: 'backend',
+    icon: SiLaravel,
+    tag: 'MVC',
+    context: 'MidwayCafe ordering stack',
   },
   {
     name: 'C++',
     category: 'backend',
     icon: SiCplusplus,
     tag: 'Systems',
-    context: 'Memory & pointers',
+    context: 'Pointers & STL algorithms',
   },
   {
     name: 'PostgreSQL',
     category: 'database',
     icon: SiPostgresql,
     tag: 'Relational',
-    context: 'ACID · Indexed queries',
+    context: 'ACID & indexed schemas',
   },
   {
-    name: 'MySQL',
+    name: 'MySQL 8',
     category: 'database',
     icon: SiMysql,
     tag: 'SQL',
-    context: 'Relational schema design',
+    context: 'JDBC & transactional schemas',
   },
   {
     name: 'Supabase',
@@ -218,21 +237,21 @@ const allSkills: SkillItem[] = [
     category: 'database',
     icon: SiMongodb,
     tag: 'Document',
-    context: 'Aggregations & schemas',
+    context: 'Atlas aggregations & indexing',
   },
   {
     name: 'Firebase',
     category: 'database',
     icon: SiFirebase,
     tag: 'Cloud',
-    context: 'Firestore & storage',
+    context: 'Firestore & real-time storage',
   },
   {
     name: 'PyTorch',
     category: 'ai_tools',
     icon: SiPytorch,
     tag: 'ML',
-    context: 'ANTARIKSH-OS models',
+    context: 'ANTARIKSH-OS edge inference',
   },
   {
     name: 'OpenCV',
@@ -246,30 +265,35 @@ const allSkills: SkillItem[] = [
     category: 'ai_tools',
     icon: SiDocker,
     tag: 'Containers',
-    context: 'Reproducible builds',
+    context: 'Reproducible app builds',
   },
   {
     name: 'Git & GitHub',
     category: 'ai_tools',
     icon: SiGithub,
     tag: 'VCS',
-    context: 'Branching & CI/CD',
+    context: 'Branching & release CI',
   },
   {
     name: 'Postman',
     category: 'ai_tools',
     icon: SiPostman,
     tag: 'Testing',
-    context: 'API integration suites',
+    context: 'API contract verification',
   },
 ];
 
 const languageBreakdown = [
-  { name: 'Java', pct: 45, note: 'DSA & systems', color: 'bg-[#1d1d1f] dark:bg-[#f5f5f7]' },
+  { name: 'Java', pct: 45, note: 'DSA & services', color: 'bg-foreground' },
   { name: 'TypeScript', pct: 25, note: 'Next.js & UI', color: 'bg-primary' },
-  { name: 'JavaScript', pct: 15, note: 'MERN & Node', color: 'bg-foreground/45' },
-  { name: 'Python', pct: 10, note: 'FastAPI & PyTorch', color: 'bg-foreground/25' },
-  { name: 'C++ / PHP', pct: 5, note: 'Systems & MVC', color: 'bg-foreground/15' },
+  {
+    name: 'JavaScript',
+    pct: 15,
+    note: 'MERN & Node',
+    color: 'bg-amber-700/75 dark:bg-amber-400/80',
+  },
+  { name: 'Python', pct: 10, note: 'FastAPI & PyTorch', color: 'bg-foreground/55' },
+  { name: 'PHP / C++', pct: 5, note: 'Laravel & STL', color: 'bg-foreground/35' },
 ];
 
 export default function Skills() {
@@ -284,7 +308,7 @@ export default function Skills() {
       className="py-20 md:py-28 bg-surface text-foreground border-t border-border"
     >
       <div className="max-w-7xl mx-auto px-6">
-        <div className="max-w-2xl mb-12">
+        <Reveal className="max-w-2xl mb-12">
           <p className="text-sm font-medium text-primary-ink mb-2">Skills</p>
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">
             Technical stack
@@ -293,19 +317,19 @@ export default function Skills() {
             Technologies used across algorithmic problem solving, full-stack web architecture, and
             edge computer vision.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+        <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
           {corePillars.map((card) => {
             const Icon = card.icon;
             return (
-              <div
+              <StaggerItem
                 key={card.title}
-                className="p-6 rounded-2xl border border-border bg-card flex flex-col justify-between"
+                className="p-6 rounded-2xl border border-border bg-card hover:border-border-strong transition-colors duration-150 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="p-2.5 rounded-xl bg-surface border border-border text-foreground">
+                    <div className="p-2.5 rounded-xl bg-surface border border-border text-primary-ink">
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-surface text-muted-foreground border border-border">
@@ -332,72 +356,57 @@ export default function Skills() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerList>
 
-        <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
+        <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border">
           <h3 className="text-base font-semibold text-foreground">Tools by domain</h3>
 
-          <div className="flex flex-wrap gap-1.5">
-            {filterTabs.map((tab) => {
-              const Icon = tab.icon;
-              const isSelected = activeCategory === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveCategory(tab.id)}
-                  className={cn(
-                    'inline-flex h-8 items-center gap-1.5 px-3 rounded-full text-xs font-medium transition-colors duration-150 cursor-pointer',
-                    isSelected
-                      ? 'bg-foreground text-background'
-                      : 'bg-card text-muted-foreground hover:text-foreground border border-border'
-                  )}
-                >
-                  <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  <span>{tab.label}</span>
-                  <span
-                    className={cn(
-                      'text-[11px] font-mono tabular-nums',
-                      isSelected ? 'opacity-80' : 'text-muted-foreground'
-                    )}
-                  >
-                    {tab.count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          <AnimatedTabBar
+            tabs={filterTabs}
+            activeId={activeCategory}
+            onChange={setActiveCategory}
+            layoutId="skills-filter-tab"
+          />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 mb-14">
+        <motion.div
+          layout
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 mb-14"
+        >
           {filteredSkills.map((skill) => {
             const Icon = skill.icon;
             return (
-              <div
+              <motion.div
+                layout
                 key={skill.name}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, ease: EASE_UNSLOP }}
                 className="p-4 rounded-xl border border-border bg-card hover:border-border-strong transition-colors duration-150 flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="p-2 rounded-lg bg-surface border border-border text-foreground">
+                  <div className="p-2 rounded-lg bg-surface border border-border text-foreground shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className="text-[11px] font-mono text-muted-foreground">{skill.tag}</span>
+                  <span className="text-[11px] font-mono text-muted-foreground truncate">
+                    {skill.tag}
+                  </span>
                 </div>
                 <div>
                   <h4 className="text-sm font-semibold text-foreground leading-tight">
                     {skill.name}
                   </h4>
-                  <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{skill.context}</p>
+                  <p className="text-xs text-muted-foreground mt-1 leading-snug">{skill.context}</p>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
 
-        <div className="p-6 sm:p-8 rounded-2xl border border-border bg-card">
+        <Reveal className="p-6 sm:p-8 rounded-2xl border border-border bg-card">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <h3 className="text-base font-semibold text-foreground">
               Repository language distribution
@@ -434,7 +443,7 @@ export default function Skills() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
