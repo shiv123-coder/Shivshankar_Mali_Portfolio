@@ -114,11 +114,11 @@ export default function About() {
               <div className="relative w-16 h-16 rounded-full overflow-hidden border border-border-strong bg-surface p-0.5 shrink-0">
                 <div className="relative w-full h-full rounded-full overflow-hidden bg-surface-raised">
                   <Image
-                    src="https://github.com/shiv123-coder.png"
+                    src="/profile-studio.jpg"
                     alt="Shivshankar Mali"
                     fill
                     sizes="64px"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
               </div>

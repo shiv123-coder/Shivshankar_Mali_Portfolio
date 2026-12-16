@@ -138,12 +138,12 @@ export default function Hero() {
                   <div className="relative w-16 h-16 rounded-2xl overflow-hidden border border-[#f59e0b]/35 bg-[#1c1a18] p-0.5 shrink-0">
                     <div className="relative w-full h-full rounded-[13px] overflow-hidden bg-[#262421]">
                       <Image
-                        src="https://github.com/shiv123-coder.png"
+                        src="/profile-studio.jpg"
                         alt="Portrait of Shivshankar D. Mali"
                         fill
                         preload
                         sizes="64px"
-                        className="object-cover"
+                        className="object-cover object-top"
                       />
                     </div>
                   </div>
